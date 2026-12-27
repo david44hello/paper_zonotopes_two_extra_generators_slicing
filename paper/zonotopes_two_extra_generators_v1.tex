@@ -1,0 +1,809 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Parallelepipeds Uniquely Maximize the Isotropic Constant Among Zonotopes with Up to Two Extra Generators},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\seg}[1]{[#1]}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\spanlin}{span}
+
+\title[Parallelepipeds Maximize $L_K$ for $n+2$ Generators]{Parallelepipeds Uniquely Maximize the Isotropic Constant Among Zonotopes with Up to Two Extra Generators}
+\author{Dave Goel}
+\subjclass[2020]{Primary 52A23; Secondary 52A40, 52B11, 60D05}
+\keywords{zonotopes, isotropic constant, slicing conjecture, parallel chord movements, shadow systems, centroid bodies, random polytopes}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25687099}{December 27, 2026, 13:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/JXWRK.BWFMS}{mathpreprints.org/JXWRK.BWFMS}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Among $n$-dimensional zonotopes with at most $n+2$ generators, the only
+local maximizers of the isotropic constant in the generator variables
+are parallelepipeds. We extend the reduction for $n+1$ generators
+by moving two generators together. Each step translates parallel
+chords and both endpoints simplify the configuration. At most
+$4^{n-1}$ maps to the unit cube suffice to express every normalized
+signed determinant of points in the zonotope as a weighted average
+of their image determinants, with the same maps and weights for all
+tuples. This gives a transport bound in terms of the isotropic
+constant. We also obtain sharp comparisons with the cube for random
+linear images, their polars about the Santal\'o point, and centroid
+bodies. The reduction extends to sums of zonotopes joined along
+lines in a tree, with arbitrarily many directions in planar pieces.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/JXWRK.BWFMS}{mathpreprints.org/JXWRK.BWFMS} and \href{https://github.com/david44hello/paper_zonotopes_two_extra_generators_slicing/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 13:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25687099}{doi:10.5281/zenodo.25687099} (latest \href{https://doi.org/10.5281/zenodo.25687098}{25687098}) \textperiodcentered{} \href{https://github.com/david44hello/paper_zonotopes_two_extra_generators_slicing/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_zonotopes_two_extra_generators_slicing/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\begin{itemize}
+\item We prove the sharp symmetric slicing bound for every
+$n$-dimensional linear image of an $(n+2)$-dimensional cube.
+Kipp \cite[Proposition 6.1]{Kipp} proved the bound and equality case with one extra generator.
+\item A finite tree of parallel chord movements gives a pointwise
+identity for signed determinants and a quantitative coupling with the cube.
+\item The cube maximizes normalized random image volumes in increasing
+convex order in this class. The same assertion holds for reciprocal
+polar volumes. We characterize equality for strictly increasing convex tests
+of each volume separately and for the
+corresponding $L_p$ centroid comparisons for $1\le p<\infty$.
+\end{itemize}
+
+Write $\seg u=[-u,u]$ and take all zonotopes centered at the origin.
+A generator $u$ denotes the summand $\seg u$ in a Minkowski sum.
+Write $[x_1,\ldots,x_n]$ for the $n\times n$ matrix with columns $x_1,\ldots,x_n$, $|K|$ for volume in the ambient dimension $n\ge1$, $|x|$ for the Euclidean norm of a vector $x\in\R^n$, and $U_K$ for
+uniform probability on a convex body $K$. Put
+\[
+ Q=[-1/2,1/2]^n,\qquad
+ L_K=\frac{(\det\Cov U_K)^{1/(2n)}}{|K|^{1/n}},\qquad
+ G(K)=2n\log(L_Q/L_K),\qquad L_Q=1/\sqrt{12}.
+\]
+Here $G$ is the deficit in the conjectured bound $L_K\le L_Q$ for
+all origin-symmetric convex bodies \cite[Conjecture 1]{FMS}.
+For the uniform law it equals twice the differential entropy minus
+$\log\det\Cov U_K$ and minus $n\log 12$. All these comparisons are invariant under
+invertible linear changes of coordinates.
+
+\begin{theorem}\label{th:main}
+Let $K=\sum_{i=1}^m\seg{u_i}$ with spanning generators in $\R^n$
+and $m\le n+2$. Then $L_K\le1/\sqrt{12}$, with equality precisely
+for parallelepipeds. For fixed $m$, these are also the only local
+maximizers among spanning lists in $(\R^n)^m$.
+
+There are $M\le4^{n-1}$ odd bi-Lipschitz piecewise affine homeomorphisms
+$T_j:K\to Q$ carrying $U_K$ to $U_Q$, with positive weights $\pi_j$
+summing to one, such that for all $x_1,\ldots,x_n\in K$,
+\begin{equation}\label{eq:tuple}
+ \frac{\det[x_1,\ldots,x_n]}{|K|}
+ =\sum_{j=1}^M\pi_j\det[T_j x_1,\ldots,T_j x_n].
+\end{equation}
+Each linear part on a full-dimensional piece has determinant $1/|K|$.
+\end{theorem}
+
+\begin{corollary}\label{cor:transport}
+If also $X\sim U_K$ has identity covariance, some $j$ and orthogonal
+$O$ give $Y=\sqrt{12}\,O T_j X$ with
+\[
+ \det \E[XY^\top]\ge e^{-G(K)/2},\qquad
+ \E|X-Y|^2\le 2n(1-e^{-G(K)/(2n)})\le G(K).
+\]
+Thus the same upper bound holds for the squared quadratic Wasserstein
+distance to a suitably oriented isotropic cube.
+\end{corollary}
+
+The key step is to vary an independent pair $u,v$ by the same multiple
+of $u-v$. Suitable signs on the facets of the remaining sum make this a
+parallel chord movement. Furthermore, the finite reduction can keep one
+distinguished line in an arbitrary origin-symmetric base polytope. This yields the
+tree extension in Section~\ref{sec:tree}. Sections~\ref{sec:random}
+and~\ref{sec:centroid} give the other comparisons.
+
+\paragraph{Related work.}
+Rogers and Shephard \cite{RS} proved the volume convexity used
+in the method of shadow systems. Campi, Colesanti and Gronchi \cite{CCG}
+used parallel chord movements for random polytopes. Meckes
+\cite[Proposition 2.7 and Theorem 2.9]{Meckes} treated symmetric
+sample hulls and planar maxima. In particular, nonlinear movements
+exclude local maximizers of the isotropic constant when they stay
+in the comparison class. Kipp \cite[Lemma 6.3 and Proposition 6.1]{Kipp}
+varies a single extra generator of a box, reaching a box by iteration,
+and observes immediately after the proof of Proposition~6.1 that the
+first motion already rules out non-parallelepiped local maximizers
+among zonotopes with $n+1$ generators.
+His cubical-zone theorem concerns local maximization among all symmetric
+bodies. Here the deformations stay in the space of the given number
+of generators. Unlike Kipp's reduction for one extra generator, whose
+endpoints are affinely equivalent, our paired reduction uses both
+endpoints at each step even when they are inequivalent.
+In an earlier companion paper \cite[Theorem 7.2]{Lines}, we proved
+the sharp slicing bound and its equality case for Minkowski sums along
+trees of planes, even with arbitrary origin-symmetric planar convex
+summands, by a different line-sum argument; the present reduction
+is independent of that method and adds simultaneous determinant maps,
+higher-dimensional tree attachments, transport bounds, and random image
+and centroid comparisons.
+The present reduction does not address three extra generators or the
+unrestricted zonoid inequality.
+
+\section{Moving a pair of generators}\label{sec:slide}
+
+A parallel chord movement displaces each point by $t$ times a vector
+parallel to a fixed direction, constant along lines in that direction.
+The resulting set must remain convex for the whole parameter interval.
+We use intervals $[t_-,t_+]$ with $t_-<0<t_+$ and call the movements
+below slides. Our slides have odd, continuous piecewise affine scalar
+speed. It vanishes near the origin and is nonzero on an open subset
+of the interior. These properties persist when one takes a product
+with a fixed symmetric polytope or conjugates the maps by an invertible
+linear map.
+
+\begin{lemma}\label{lem:slide}
+For independent $u,v$ put $a=(u+v)/2$, $d=u-v$. Let $V$ be an
+origin-symmetric polytope in $\R^n$ satisfying one of the following
+dimension conditions, and form the indicated list of linear functionals.
+\begin{enumerate}
+\item If $V$ has interior, take its facet normals as linear functionals,
+omitting those with $f(d)=0$.
+\item If $V$ spans a hyperplane transverse to $d$, take just one
+nonzero functional with that kernel.
+\end{enumerate}
+In either case suppose $f(u)f(v)<0$ throughout the list. Then
+\[
+ Z_t=V+\seg{u+td}+\seg{v+td},\qquad
+ t\in [t_-,t_+]=\bigcap_f\{t:|f(a+td)|\le |f(d)|/2\}
+\]
+is a slide. The volume is constant and $L_{Z_t}^{2n}$ is a strictly
+convex quadratic in $t$. At either endpoint at least one listed functional
+vanishes on exactly one of the moved vectors.
+\end{lemma}
+
+\begin{proof}
+The list is nonempty by boundedness in the first case. Each interval
+is bounded and contains zero in its interior since
+$f(u)f(v)=f(a)^2-f(d)^2/4$. The pair transformation
+$(u,v)\mapsto(u+td,v+td)$ has determinant $1$, so the two moved
+generators remain independent. Saturation gives the last assertion,
+as the difference of the vectors stays equal to $d$.
+
+Use linear coordinates $x=y+zd$ with $a$ horizontal. Let $B$ be the
+horizontal projection of $V$ and $[l(y),h(y)]$ its fibers. The base
+$B$ has interior in the horizontal space even in the hyperplane case,
+where the two graphs coincide. On $B$, $h$ is a minimum and $l$ a
+maximum of affine functions coming from the listed constraints.
+Omitted facets constrain the projection alone. The two moving
+segments sum to
+\[
+ \{sa+(ts+r)d: |s|\le 2,\ |r|\le1-|s|/2\},
+\]
+by taking $s$ to be the sum of their parameters in $[-1,1]$ and $r$
+half the difference. For $y\in B+[-2a,2a]$, let $\beta(y)$ be the
+point nearest zero in the nonempty closed interval
+\[
+ I(y)=\{s\in[-2,2]: y-sa\in B\}.
+\]
+The top and bottom of $Z_t$ above $y$ are respectively
+\[
+ \max_{s\in I(y)}(h(y-sa)+ts+1-|s|/2),\qquad
+ \min_{s\in I(y)}(l(y-sa)+ts-1+|s|/2).
+\]
+In each expression the first two terms together are $1/2$-Lipschitz
+in $s$, as the affine slopes are $f(a)/f(d)+t$.
+Since $|s|-|\beta(y)|=|s-\beta(y)|$ on $I(y)$, both optima occur
+at $\beta(y)$, including possible ties at the endpoints. Thus the map
+\begin{equation}\label{eq:map}
+ S_t(y,z)=(y,z+t\beta(y))
+\end{equation}
+takes $Z_0$ onto $Z_t$. It preserves volume by Fubini, and its inverse
+subtracts the shift. The bounds defining $B$ make the lower and upper
+endpoints of $I(y)$ a finite maximum and minimum of affine functions
+on the entire enlarged base. Taking the nearest point to zero preserves
+continuity and piecewise affinity. The speed is odd by symmetry.
+It vanishes on $B$ and is nonzero off $B$, and both regions have
+interior since $a\ne0$ and $B$ is bounded.
+
+For a uniform point $(Y,W)$ of $Z_0$ in these coordinates the covariance
+determinant after the slide is
+\[
+ \det\Cov(Y)\ \inf_{b\in\R^{n-1}}\E(W+t\beta(Y)-b\cdot Y)^2 .
+\]
+This is the Schur complement formula, using centering. After orthogonal
+projection off the span of the coordinates of $Y$ in $L^2$, the squared
+norm has positive quadratic coefficient. Indeed $\beta(Y)$ cannot be
+linear in $Y$ almost surely by the two open regions and positivity of
+fiber length in the interior. The volume is fixed, proving the claim.
+\end{proof}
+
+\section{Reduction with a distinguished line}\label{sec:tree}
+
+At each step keep both endpoint bodies as children in a binary tree.
+We count slides along a branch. Between steps we may discard zero
+generators, combine parallel ones and describe independent factors as
+a product. These are descriptions of the same set. All maps are taken
+back to the original space, so every node has the original volume.
+
+\begin{proposition}\label{prop:attach}
+Let $P=-P$ be a polytope spanning $W$, and let $U$ have dimension
+$p+1$ with $U\cap W=\R e$ for some $e\ne0$. Start with
+\[
+ P+\sum_i\seg{v_i},\qquad v_i\in U,\qquad
+ \spanlin(e,v_1,v_2,\ldots)=U
+\]
+in $W+U$, with a finite list of vectors. Count the distinct directions
+outside $\R e$, say $m$. If $m\le p+2$, every branch of a suitable tree
+ends within $2p$ slides at a linear image of
+\[
+ (P+\seg{\lambda e})\times[-1,1]^p
+\]
+for some $\lambda\ge0$ depending on the branch.
+For $p=1$ one may take any $m$ and use at most $m-1$ slides.
+\end{proposition}
+
+\begin{proof}
+Absorb segments on the line into $P$, and merge parallels.
+The case $p=0$ is immediate. For $p=1$ a single remaining direction
+splits off as an interval. With two, orient the two generators oppositely
+across $W$ and use the hyperplane case of Lemma~\ref{lem:slide}.
+At either endpoint one vector enters $\R e$ and the other splits off.
+
+With at least three, express the directions outside the line as
+$g+s_i e$ with fixed $g\in U\setminus\R e$. Pick consecutive parameters,
+orienting the first generator along its displayed direction and the
+second against its direction. For the remaining sum $V$, any facet
+functional restricts to $U$ as zero or with kernel $\R e$ or an
+unchosen direction. Indeed, if it kills no remaining generator in
+$U\setminus\R e$, its exposed face is a translate of a face of $P$,
+which must have dimension $\dim W$. Thus it kills $W$. Each nonzero
+restriction takes opposite signs on the pair. Lemma~\ref{lem:slide}
+applies, and at each endpoint a moved generator joins the line or
+another existing direction. The number $m$ decreases. This proves
+the planar assertion.
+
+Proceed by induction on $p\ge2$. Choose $p$ generators independent
+modulo $W$ and denote them by $e_1,\ldots,e_p$. They span a complement
+$H$ to $\R e$ in $U$. Use the basis $e_0=e,e_1,\ldots,e_p$ in $U$.
+Write $u,v$ for the at most two extra generators, padding by zeros.
+
+\emph{An ordinary coordinate vanishes.}
+If $u_j=v_j=0$ for some $j>0$, split off $\seg{e_j}$ and use induction.
+If $u_j=0\ne v_j$, orient $e_j,v$ oppositely across the hyperplane
+spanned by $W$ and the other ordinary basis vectors. These two
+generators are independent after merging parallels. The remaining sum
+spans that hyperplane. At either endpoint of the hyperplane slide one
+vector enters it and the other splits off. At most $(p-1)+2$ directions
+remain outside $\R e$, including the other basis vectors. This costs
+at most $1+2(p-1)$ slides in total. Interchange $u,v$ if needed.
+This also covers all lists with fewer than two extras.
+
+\emph{The distinguished coordinate vanishes.}
+Suppose $u_0=0$. If $v_0=0$ too, the sum is a product of $P$ with a
+zonotope in $H$ having at most $p+2$ generators. In that factor take
+one generator as a one-dimensional base and its line as the distinguished
+line. The induction hypothesis with $p-1$ new dimensions applies since
+at most $p+1$ directions remain.
+
+Otherwise write $v=h+\alpha e$ with $0\ne h\in H$ and $\alpha\ne0$.
+Use the new base $P+\seg v$ in $W'=W+\R v$. The remaining $p+1$
+generators lie in $H$, span $H$, and $H\cap W'=\R h$. By induction
+we are left, apart from $p-1$ intervals, with
+\[
+ P+\seg v+\seg{\gamma h},\qquad \gamma\ge0.
+\]
+If $\gamma=0$ we are done. Otherwise $v,\gamma h$ are independent and
+transverse to $W$ in $W'$. One hyperplane slide over $P$ leaves an
+interval and a segment in $W\cap\spanlin(v,h)=\R e$. Again at most
+$1+2(p-1)$ slides suffice.
+
+\emph{No coordinate vanishes.}
+Put $r_j=u_j/v_j$ for $0\le j\le p$. If two ratios coincide, choose a
+nonzero index $i$ of that pair and exchange $e_i$ with $v$ in the basis.
+The new extras have coordinates
+\[
+\begin{array}{c|cc}
+ &u&e_i\\ \hline
+ v&r_i&1/v_i\\
+ e_j\ (j\ne i)&v_j(r_j-r_i)&-v_j/v_i .
+\end{array}
+\]
+At the other index we are in one of the zero cases above.
+
+For distinct ratios, if all signs agree, orient the extra vectors
+directly to have negative coordinate products. Otherwise one of the
+negative minimum and the positive maximum occurs at an ordinary index.
+Reverse $u$ if needed to put the negative minimum at such an $i$.
+Use the same exchange. All row products then have sign
+$-\operatorname{sign}(v_i)$, so reorient one extra vector if needed.
+In every case the distinguished basis vector $e$ is unchanged.
+
+Now $V$ is the product of $P$ and the box on the current ordinary basis.
+A box facet tests an ordinary coordinate. A facet from $P$ tests a
+multiple of coordinate zero on $U$, possibly the zero multiple.
+Lemma~\ref{lem:slide} applies. At either endpoint a coordinate of
+exactly one moved vector vanishes. After merging or absorbing any
+redundant directions, one of the preceding cases applies. The total
+cost is at most $1+(1+2(p-1))=2p$.
+\end{proof}
+
+For a spanning list of at most $n+2$ generators, take any nonzero
+generator as the initial base segment. The proposition with $p=n-1$
+gives a tree of depth at most $2(n-1)$ ending at parallelepipeds.
+
+\begin{corollary}\label{cor:trees}
+The same reduction applies to the following sums. Start with a finite rooted
+tree of vector spaces. Attach each child along a line in the parent,
+taking its other dimensions in direct sum with all preceding spaces.
+Place a spanning zonotope in each space and take the Minkowski sum.
+In counting directions at a vertex include the lines to its children.
+At the root of dimension $d$ allow at most $d+2$ directions. At each
+other vertex of dimension $d$ allow at most $d+1$ directions outside
+the line to its parent. The depth bound $2(n-1)$ holds in the total
+dimension $n$. One may drop the count at any planar vertex if one
+only requires a finite tree of slides. Products and invertible linear
+images are also allowed.
+\end{corollary}
+\begin{proof}
+Remove leaves first. Apply Proposition~\ref{prop:attach} with the
+remaining sum as base. Its span meets the leaf space in the specified
+line. The segment returned to the parent is already accounted for in
+the count. Keep the interval factors separate. Finish at the root as
+above, using any one of its generators as base. The sum of $d-1$ over
+the vertices is $n-1$. For a planar vertex exempt from the count, with $m$ directions
+outside the distinguished line after collecting child segments,
+use $m-1$ in place of the contribution $2$ to the depth. For products
+add the depths of the factors.
+\end{proof}
+
+For example, for $n\ge2$ take a tree on the coordinate axes of $\R^n$ and add arbitrary
+origin-symmetric convex polygons in the coordinate planes of its edges.
+These polygons are zonotopes, as one sees by matching opposite edges
+and summing the corresponding centered segments of the same lengths.
+Adjoin the edge planes successively, each meeting the previous span in
+one coordinate line. The slicing bound and its equality case for sums on trees of
+planes, even with general origin-symmetric planar convex summands, were obtained by
+a different line-sum argument in \cite[Theorem 7.2]{Lines}.
+
+\section{One family of maps for all determinants}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use the reduction above. At each node take the two children with
+positive probabilities such that the mean of the parameter is zero.
+This choice depends on the node alone. Every leaf is a centered
+parallelepiped, hence has $L=L_Q$. Strict convexity in
+Lemma~\ref{lem:slide} shows by backward induction that every nonterminal
+node has $L<L_Q$. In particular only parallelepipeds can attain
+equality, and these do attain it by linear invariance.
+
+If the starting body is not a parallelepiped, a first slide occurs.
+It gives a strict improvement in $L$ arbitrarily close to the starting
+parameter on at least one side. Before this slide the operations have
+only combined parallel segments, split off independent factors, or
+changed the linear description. A change to a merged vector lifts to
+changes in the original vectors in their fixed signed proportions.
+Keep the zero generators fixed. Thus the improvement holds in the
+original space of spanning lists.
+
+Apply the random choice of child simultaneously to any tuple in $K$.
+At a given node its column matrix changes by $t d b^\top$ with $b$
+the vector of speeds at the current points. Its determinant is affine
+in $t$ by multilinearity, so its conditional mean is unchanged.
+Iterate and send each leaf linearly onto $Q$ with positive orientation,
+using a reflection of $Q$ if necessary. These final maps all have
+determinant $1/|K|$. The compositions $T_j$ along the branches and
+their path probabilities give \eqref{eq:tuple}. The depth bound gives
+$M\le 2^{2(n-1)}$. Formula \eqref{eq:map} and its inverse on each
+step give all the claimed regularity and transport properties.
+\end{proof}
+
+The argument for the bound, its rigidity, and \eqref{eq:tuple} works
+for every finite reduction above. With depth $D$ use $M\le 2^D$.
+Hereafter $K$ denotes any zonotope covered by Theorem~\ref{th:main}
+or Corollary~\ref{cor:trees}, including the planar exceptions.
+
+\begin{proof}[Proof of Corollary~\ref{cor:transport}]
+In fact for any random $X$ in $K$ and any integrable random vector
+$F\in\R^n$ on the same probability space,
+\begin{equation}\label{eq:cross}
+ \sum_j\pi_j\det \E[F(T_j X)^\top]
+       = |K|^{-1}\det \E[FX^\top].
+\end{equation}
+Take $n$ independent copies of the pair. Multiply \eqref{eq:tuple}
+by $\det[F_1,\ldots,F_n]$ and integrate. Expanding both determinants
+gives $n!$ times the corresponding cross determinant on each side.
+
+Now take $X$ isotropic uniform and $F=X$. After scaling the image by
+$\sqrt{12}$, some summand's cross determinant is at least
+$12^{n/2}/|K|=e^{-G(K)/2}$. By polar decomposition the orthogonal
+map $O$ can make this cross matrix positive definite without changing
+its determinant. Its eigenvalues lie in $(0,1]$ by Cauchy--Schwarz
+since both covariances are the identity. The arithmetic-geometric
+mean inequality yields $\operatorname{tr}\E[XY^\top]\ge
+n e^{-G(K)/(2n)}$. Expand the squared distance and use
+$1-e^{-s}\le s$.
+\end{proof}
+
+For an $n\times N$ matrix $X$ with $N\ge n$ write $\Delta(X)$ for the
+vector of signed maximal minors in increasing column order. Let
+$J$ have the path probabilities $\pi_j$ independently of $X$, whose
+columns belong to $K$, and put $Y_i=T_J X_i$. Then
+\begin{equation}\label{eq:conditional}
+ \E[\Delta(Y)\mid X]=\Delta(X)/|K|.
+\end{equation}
+This holds with arbitrary dependence between the columns. Fixed linear
+combinations of columns are allowed on both sides by Cauchy--Binet.
+In particular the identity includes signed affine simplex volumes
+by taking differences.
+
+For independent uniform columns of $X$, the columns of $Y$ are
+independent uniform points of $Q$, even conditionally on $J$.
+Consequently \eqref{eq:conditional} compares the normalized minor
+vectors in convex order. For the first $n$ columns let $D_K,D_Q$
+be the corresponding entries of $\Delta(X)/|K|,\Delta(Y)$. Then
+\begin{equation}\label{eq:error}
+ \E(D_Q-D_K)^2=\E D_Q^2-\E D_K^2
+ =\frac{n!}{12^n}\left(1-12^n L_K^{2n}\right),
+\end{equation}
+by the same determinant expansion as in \eqref{eq:cross}. For a
+non-parallelepiped this is positive. Hence conditional Jensen is
+strict in expectation for every finite strictly convex test on the
+whole vector space of minors.
+
+\section{Random linear images and polar volumes}\label{sec:random}
+
+For a compact convex $D\subset\R^n$ with interior write $D^*$ for
+the polar of $D$ after translation of its Santal\'o point to zero.
+Thus $|D^*|=\min_{z\in\operatorname{int}D}|(D-z)^\circ|$,
+where $A^\circ=\{u:\sup_{x\in A}u\cdot x\le1\}$. Put
+$R(D)=1/|D^*|$, extended by zero if $D$ has no interior.
+For an $n\times N$ matrix $X$ of independent $U_K$ columns and a
+compact convex set $C\subset\R^N$ of affine dimension at least $n$,
+put
+\[
+ V_C(K)=|XC|/|K|,\qquad W_C(K)=R(XC)/|K|.
+\]
+Taking the simplex with vertices $e_1,\ldots,e_N$ for $N\ge n+1$
+gives the ordinary sample hull. The crosspolytope and $[-1,1]^N$
+give the symmetric sample hull and the sum of the centered segments.
+
+\begin{theorem}\label{th:random}
+Let $K\subset\R^n$ be any zonotope covered by Theorem~\ref{th:main}
+or Corollary~\ref{cor:trees}, including the planar exceptions.
+For any finite list of such sets $C$, using the same matrix $X$ throughout,
+form the vector $A(K)$ of their $V_C(K)$ and $W_C(K)$. Then
+\[
+ \E\Phi\big(\Delta(X)/|K|,A(K)\big)
+ \le \E\Phi\big(\Delta(Y),A(Q)\big),
+\]
+where $Y$ has independent $U_Q$ columns, $A(Q)$ uses $Y$, and $\Phi$
+is any finite continuous convex function on the product of the minor
+space and the nonnegative orthant, nondecreasing in each volume
+coordinate. For a strictly increasing convex test of any single
+$V_C$ or $W_C$, equality holds exactly for parallelepipeds.
+\end{theorem}
+
+Paouris and Pivovarov \cite[Corollary 4.2 and Theorem 5.1]{PP}
+establish Steiner convexity for the random image model and stochastic
+comparison with a ball on the minimizing side. Rebollo Bueno
+\cite[Theorems 3.4, 3.6 and Lemma 4.1]{RB} uses reciprocal polar
+volumes in the planar extremal problem, including symmetric images
+and the Santal\'o polar of ordinary hulls. Our upper comparison is
+in increasing convex order. It makes no assertion of ordering all
+tail probabilities.
+
+\begin{proof}
+At a slide hold the sample fixed and apply \eqref{eq:map} to each
+column. The image of $C$ has the form $D_t=(X+t d b^\top)C$.
+It has fixed horizontal projection. Above each projected point
+the feasible coefficient vectors in $C$ form a fixed compact convex
+set. The length of the fiber is the maximum minus the minimum over
+that set of a coordinate affine in $t$. Thus $|D_t|$ is convex by
+integration, also for a projection of measure zero.
+
+By Meyer and Reisner \cite[Theorem 1]{MR}, $R$ is convex along
+nondegenerate shadow systems, that is, moving convex hulls of bounded
+point sets with bounded speeds parallel to a fixed vector and interior
+at all times. We detail the extension here. First, $R$ is continuous
+in the Hausdorff metric. At a full-dimensional limit squeeze between
+inner and outer dilations about an interior point with ratios tending
+to one. This works by support function convergence, inclusion
+monotonicity of $R$ from the minimum formula, and homogeneity of degree
+$n$. At a lower-dimensional limit the approximants are bounded and
+in slabs of widths tending to zero. The polar about any interior
+point contains a fixed ball and a segment of length at least the
+reciprocal of the slab width, so its volume tends uniformly to infinity.
+
+Thicken $D_t$ by a fixed ball of radius $\epsilon>0$. The resulting
+system is indexed by a compact set of starting point and speed pairs,
+using the coefficients in $C$ and points of the ball. To allow for
+coincident starting points with different speeds, use finite nets of
+these pairs and perturb their starting points by at most the mesh to
+make them distinct. Their moving convex hulls converge in Hausdorff
+distance uniformly on the bounded parameter interval. Since every
+thickened member contains a ball of radius $\epsilon$, sufficiently
+close approximants have interior throughout, by support function
+comparison. Apply \cite[Theorem 1]{MR} to them. Pass first to the
+thickened system and then to $D_t$ by continuity.
+
+Both $|D|$ and $R(D)$ scale by the absolute determinant under invertible
+linear maps. Thus for the same random branch as in
+\eqref{eq:conditional}, the conditional mean of each terminal volume
+coordinate given $X$ dominates the starting coordinate. Apply
+monotonicity and Jensen. All arguments stay bounded.
+
+For strictness at a non-parallelepiped, use the first slide. Choose
+$n$ coordinate functionals independent on $\spanlin(C-C)$, so that
+the coordinate projection from $\spanlin(C-C)$ onto those $n$
+coordinates is surjective.
+Set one corresponding column at an interior point $(y,z)$ with
+$\beta(y)\ne0$. Since $y\ne0$, it lies on some linear graph over the
+horizontal space. Set the other $n-1$ selected columns on that graph
+near zero with horizontal components a basis, so their speeds vanish.
+Set all remaining columns to zero. The initial image has rank at most
+$n-1$. At either endpoint the selected columns become independent,
+so the image of $\spanlin(C-C)$ has rank $n$. Thus both functionals
+are zero initially and positive at both endpoints. By continuity
+both endpoint values exceed the starting value on an open product
+of interior neighborhoods of positive sampling probability. Strict
+increase of the scalar test gives a strict comparison at this step.
+A parallelepiped gives equality by a linear change of coordinates
+of positive determinant.
+\end{proof}
+
+\section{Centroid bodies}\label{sec:centroid}
+
+Let $E$ be a rearrangement-invariant Banach function space on the unit
+interval. Use its norm on bounded random variables on a nonatomic
+probability space by taking the decreasing rearrangement of the
+absolute value. In particular this defines the same norm on uniform
+probability spaces of convex bodies, via measure space isomorphisms
+modulo null sets. As in \cite[(47)--(48)]{Gardner}, define
+\[
+ h_{\Gamma_E K}(u)=\|u\cdot X\|_E,\qquad X\sim U_K .
+\]
+This norm on $\R^n$ is the support function of a symmetric convex
+body, and $\Gamma_E(AK)=A\Gamma_E K$ for invertible linear $A$.
+Write $\Gamma_p$ for $E=L_p$.
+
+\begin{theorem}\label{th:cent}
+Let $K\subset\R^n$ be any zonotope covered by Theorem~\ref{th:main}
+or Corollary~\ref{cor:trees}, including the planar exceptions. Then
+\begin{equation}\label{eq:cent}
+ \frac{|\Gamma_E K|}{|K|}\le\frac{|\Gamma_E Q|}{|Q|},
+ \qquad
+ |K|\,|(\Gamma_E K)^\circ|\ge |Q|\,|(\Gamma_E Q)^\circ|.
+\end{equation}
+If the restriction of the norm to bounded functions is strictly
+convex, or $E=L_1$, equality in either inequality is equivalent to
+$K$ being a parallelepiped. In particular this holds for all
+$1\le p<\infty$. For $L_\infty$ the first inequality is always
+an equality.
+\end{theorem}
+
+Campi and Gronchi \cite{CG,CGrev,CGpolar} developed these shadow
+system methods for $L_p$ centroid bodies and their polars, including
+reverse inequalities in the plane and the volume-product inequalities
+of \cite[Theorems 1 and 2]{CGpolar} on the polar side. Gardner
+\cite[(47)--(49), Lemma 5.1, Propositions 5.3 and 5.6, and Remark 5.7(ii)]{Gardner}
+gave the function space formulation, the lifted-body construction, and
+the strict convexity argument for direct volumes. We give a direct
+supporting-majorant proof for these slides on the direct side and
+prove the polar comparison with its strictness, including $L_1$, by
+successive one-dimensional triangular substitutions. For $E=L_\infty$,
+the direct ratio is identically one, while the polar inequality
+specializes to the classical zonoid volume-product theorem of Reisner
+\cite{Reisner} (with a proof and rigidity by Gordon, Meyer and Reisner
+\cite{GMR}; see also \cite{CGpolar}).
+
+\begin{proof}
+We need only prove convexity of the direct volume and the reciprocal
+polar volume along each slide, with strictness as asserted.
+The volume of the moving body itself is constant. Hence, just as for
+the isotropic constant, the result follows by backward induction
+from the leaves and linear invariance of the two ratios.
+
+\emph{Direct volumes.}
+Use the coordinates of \eqref{eq:map}, write $(Y,W)$ for the initial
+uniform point and let $m=n-1$. Following Gardner
+\cite[(47)--(49), Lemma 5.1 and Proposition 5.3]{Gardner}, form
+the body $D$ in $\R^{m+2}$ with support function
+\[
+ h_D(u,a,b)=\|u\cdot Y+aW+b\beta(Y)\|_E .
+\]
+It has interior. A vanishing linear combination must have $a=0$ by
+variation along the chords, then $u=0$ by the open zero region and
+$b=0$ by the nonzero region. The image of $D$ by
+$(y,w,s)\mapsto (y,w+ts)$ is precisely the centroid body at time
+$t$ by the support functions. Its volume is convex by integration
+of fiber lengths as in Section~\ref{sec:random}.
+
+For a strictly convex norm on bounded functions, $h_D$ is a strictly
+convex norm. Thus no point of $D$ maximizes two nonproportional
+linear forms, by strict triangle inequality. Over any interior
+horizontal point $y$ of the projection of $D$, two different times
+cannot have a common maximizer of $w+ts$ on that fiber. Indeed,
+the maximum as a function of $y$ is concave and has a supporting
+affine majorant touching there. Subtracting its linear part gives
+a global supporting functional of $D$ with last coordinates $(1,t)$.
+A common maximizer would contradict the preceding observation.
+Hence the upper height is strictly convex in time, as equality
+in the convexity inequality would give a common maximizer. This
+proves strict volume convexity.
+
+For $L_1$ use the classical formula of Petty \cite[(3.16)]{Petty}
+and his discretization argument:
+\[
+ |\Gamma_1 K|=\frac{2^n}{n!}\E|\det[X_1,\ldots,X_n]|
+\]
+for independent uniform points. For a finite probability distribution
+the support function gives a sum of segments weighted by the masses.
+The zonotope volume formula, summing the absolute determinants over
+unordered subsets, gives the identity. That formula also follows
+by adjoining segments one at a time, as each addition increases
+volume by length times perpendicular projection volume. Approximate
+the uniform law by finitely supported laws in $K$. Support functions
+converge uniformly on the sphere by equicontinuity, and the determinant
+expectations converge by compactness. Now apply Theorem~\ref{th:random}
+with $C=[0,1]^n$ and the identity test. For $L_\infty$ one has
+$\Gamma_\infty K=K$.
+
+\emph{Polar volumes.}
+For $n=1$ there is nothing to prove. For $m=n-1>0$ put
+\[
+ r_t(z)=\|z\cdot Y+W+t\beta(Y)\|_E,\qquad
+ I_t=\int_{\R^m} r_t(z)^{-n}\,dz.
+\]
+The polar volume is $2I_t/n$ by using coordinates $(az,a)$ for
+$a>0$ in the upper half of the polar. The Jacobian is $a^m$ and
+$a\le1/r_t(z)$. The function $r$ is jointly convex in $(z,t)$ and,
+at each fixed $t$, is bounded above and below by positive multiples
+of $1+|z|$, by equivalence of norms.
+
+Reparameterize any two different times as $0,1$. Write
+$\alpha+\gamma=1$ with both positive. In the following formulas
+the subscripts refer to this new time parameter.
+Send the density $r_0^{-n}/I_0$ to $r_1^{-n}/I_1$ by the triangular map
+$T$ matching successive conditional distribution functions in increasing
+order. In detail, match the first marginal quantiles, then match
+the next quantiles conditional on each original prefix and its
+image, continuing through all $m$ coordinates. The prefix densities
+are continuous and strictly positive by the growth bounds and dominated
+convergence. With the preceding variables fixed each component is
+continuously differentiable in its own variable, onto the line, with
+positive derivative equal to the ratio of the conditional densities.
+The interpolant $\alpha\,{\rm id}+\gamma T$ is also triangular and
+increasing onto the line in each successive variable. Repeated
+one-dimensional substitution therefore uses the product of the
+diagonal derivatives for either map.
+
+Writing $q=r_1(Tz)/r_0(z)$, the product for $T$ is
+$J=(I_1/I_0)q^n$ by telescoping. The product for the interpolant is
+at least $(\alpha+\gamma J^{1/m})^m$ by convexity of
+$x\mapsto\log(\alpha+\gamma e^x)$. Joint convexity of $r$ gives
+\[
+ I_\gamma\ \ge\
+ \int_{\R^m}r_0(z)^{-n}
+ \frac{(\alpha+\gamma J^{1/m})^m}{(\alpha+\gamma q)^n}\,dz
+ \ \ge\ \frac{I_0}{\alpha+\gamma I_0/I_1}.
+\]
+The second step is H\"older's inequality with exponents $n/m$ and $n$,
+using $q=(J^{1/m})^{m/n}(I_0/I_1)^{1/n}$. This proves convexity of
+$1/I_t$.
+
+For strictness write $t_0\ne t_1$ for the two original times. Equality
+in the norm step for a strictly convex norm would require
+\[
+ z\cdot Y+W+t_0\beta(Y),\qquad z'\cdot Y+W+t_1\beta(Y),
+ \qquad z'=Tz,
+\]
+to be positively proportional almost surely. On the open ball near
+zero where the speed vanishes, this forces proportionality factor
+one and $z=z'$. The nonzero region then gives a contradiction.
+
+For $L_1$, if $z'\ne z$ the two linear functions on that ball have
+opposite signs on an open set. If $z'=z$, choose an interior point
+$(y,w)$ with $\beta(y)\ne0$, hence $y\ne0$. There is a nonempty
+open slab of $z$ for which $z\cdot y+w$ is strictly between
+$-t_0\beta(y)$ and $-t_1\beta(y)$. For each such $z$ opposite signs
+persist near $(y,w)$. Thus on the slab, for every partner $z'$, the
+triangle inequality is strict. The first integral inequality is
+strict as required.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{CCG}
+S.~Campi, A.~Colesanti and P.~Gronchi,
+\emph{A note on Sylvester's problem for random polytopes in a convex body},
+Rend. Istit. Mat. Univ. Trieste \textbf{31} (1999), 79--94.
+\bibitem{CG}
+S.~Campi and P.~Gronchi,
+\emph{The $L_p$-Busemann--Petty centroid inequality},
+Adv. Math. \textbf{167} (2002), 128--141.
+\bibitem{CGrev}
+S.~Campi and P.~Gronchi,
+\emph{On the reverse $L_p$-Busemann--Petty centroid inequality},
+Mathematika \textbf{49} (2002), 1--11.
+\bibitem{CGpolar}
+S.~Campi and P.~Gronchi,
+\emph{On volume product inequalities for convex sets},
+Proc. Amer. Math. Soc. \textbf{134} (2006), 2393--2402.
+\bibitem{FMS}
+M.~Fradelizi and F.~Mar\'in Sola,
+\emph{Entropy, slicing problem and functional Mahler's conjecture},
+\href{https://arxiv.org/abs/2406.07406}{arXiv:2406.07406}
+\bibitem{Gardner}
+R.~J.~Gardner, \emph{Shadow systems and $L_p$-centroid bodies},
+\href{https://arxiv.org/abs/2612.18950}{arXiv:2612.18950}
+\bibitem{Lines}
+D.~Goel,
+\emph{No symmetric convex body with parallel box or ellipsoid sections
+centered on a line beats the cube's isotropic constant},
+\href{https://doi.org/10.5281/zenodo.25675608}{Zenodo 25675608} (2026).
+\bibitem{GMR}
+Y.~Gordon, M.~Meyer and S.~Reisner,
+\emph{Zonoids with minimal volume-product---a new proof},
+Proc. Amer. Math. Soc. \textbf{104} (1988), 273--276.
+\bibitem{Kipp}
+C.~Kipp, \emph{Isotropic constants and regular polytopes},
+Adv. Math. \textbf{476} (2025), article 110361,
+\href{https://arxiv.org/abs/2407.01353v2}{arXiv:2407.01353v2}
+\bibitem{Meckes}
+M.~W.~Meckes, \emph{On symmetric versions of Sylvester's problem},
+\href{https://arxiv.org/abs/math/0305411}{arXiv:math/0305411}
+\bibitem{MR}
+M.~Meyer and S.~Reisner,
+\emph{Shadow systems and volumes of polar convex bodies},
+\href{https://doi.org/10.1112/S0025579300000061}{Mathematika
+\textbf{53} (2006), 129--148}, \href{https://arxiv.org/abs/math/0606305}{arXiv:math/0606305}
+\bibitem{PP}
+G.~Paouris and P.~Pivovarov, \emph{Randomized isoperimetric inequalities},
+\href{https://arxiv.org/abs/1607.00519}{arXiv:1607.00519}
+\bibitem{Petty}
+C.~M.~Petty, \emph{Centroid surfaces}, Pacific J. Math.
+\textbf{11} (1961), 1535--1547.
+\bibitem{RB}
+J.~Rebollo Bueno, \emph{Stochastic reverse isoperimetric inequalities
+in the plane}, \href{https://arxiv.org/abs/2109.01086}{arXiv:2109.01086}
+\bibitem{Reisner}
+S.~Reisner,
+\emph{Zonoids with minimal volume product},
+Math. Z. \textbf{192} (1986), 339--346.
+\bibitem{RS}
+C.~A.~Rogers and G.~C.~Shephard, \emph{Some extremal problems for
+convex bodies}, Mathematika \textbf{5} (1958), 93--102.
+\end{thebibliography}
+\end{document}

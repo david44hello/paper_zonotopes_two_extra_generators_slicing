@@ -1,0 +1,132 @@
+version: v0.4
+project:
+  name: "Sharp Cube Bound, Determinant Transport and Volume Comparisons for Zonotopes with Two Extra Generators"
+  description: >-
+    Theorem 1.1 and Corollary 1.2 give the cube bound, equality and local
+    rigidity, simultaneous determinant maps and, with identity covariance, a quantitative coupling.
+    Proposition 3.1 and Corollary 3.2 extend the reduction along distinguished lines.
+    Theorem 5.1 compares direct and reciprocal Santaló-polar volumes of random images, both divided by source volume,
+    using a proof of Meyer and Reisner's Theorem 1. Theorem 6.1 compares centroid bodies and
+    their polars.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.MG, math.FA, math.PR]
+  msc2020: [52A23, 52A40, 52B11, 60D05]
+sources:
+- title: "Parallelepipeds Uniquely Maximize the Isotropic Constant Among Zonotopes with Up to Two Extra Generators"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25687098"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25687098
+  relationship: formalizes
+  note: "Version 1, December 27, 2026, DOI 10.5281/zenodo.25687099."
+- title: "Shadow systems and volumes of polar convex bodies"
+  authors: [Mathieu Meyer, Shlomo Reisner]
+  id: "10.1112/S0025579300000061"
+  type: paper
+  location: https://doi.org/10.1112/S0025579300000061
+  relationship: other
+  note: "Theorem 1. Convexity of reciprocal polar volume at a volume-minimizing center for nondegenerate shadow systems on a closed interval of positive length, proved as Zonotope.meyer_reisner and applied in Theorem 5.1."
+related_formalizations:
+- id: "https://github.com/david44hello/paper_stationary_segments_zonotopes_slicing/commit/cb11240e3ee14e680f9a1c08825146415ed1158f"
+  relationship: builds-on
+  note: "The translation in Zonotope.Petty.volume_centered adapts Segments.Zono.volume_formula in lean/Segments/ZonotopeVolume.lean."
+- id: "https://github.com/google-deepmind/formal-papers/commit/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7"
+  relationship: builds-on
+  note: "Zonotope volume formula and supporting declarations under Apache-2.0. See NOTICE and licenses/PaperLib-Apache-2.0.txt."
+- id: "https://github.com/TauCetiProject/TauCeti/commit/8da081f38942c3b2b4930ac863f772106d6ef9d8"
+  relationship: builds-on
+  note: "Measure and Haar volume lemmas under Apache-2.0. See NOTICE and licenses/Apache-2.0.txt."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: "Parallelepipeds Uniquely Maximize the Isotropic Constant Among Zonotopes with Up to Two Extra Generators"
+  abstract: >-
+    All zonotopes are centered at the origin. The cube is [−1/2,1/2]ⁿ.
+    For n ≥ 1 and at most n + 2 generators spanning real n-space, the cube
+    maximizes the isotropic constant with equality only for parallelepipeds.
+    Every other list has arbitrarily close improvements. A single distribution
+    on at most 4^(n−1) maps to the side-one cube makes the mean signed determinant
+    equal to the input determinant divided by source volume for every n-tuple in the zonotope. The finite reduction extends to tree sums along lines with direction
+    bounds at nonplanar vertices. For these lists and tree sums, their products and invertible linear images
+    in dimension n ≥ 1, take N ≥ n independent uniform columns and a compact convex test set
+    of affine dimension at least n in N-space. The cube maximizes the expected value
+    of any finite increasing convex test of either direct image volume or reciprocal Santaló-polar
+    volume, each divided by source volume. The reciprocal is zero for flat images.
+    Strict increase gives equality precisely for parallelepipeds. For centroid comparisons on the same bodies, rigidity holds for strictly convex norms
+    on continuous functions determined by the uniform-law distribution of the absolute value,
+    or for power norms with finite p ≥ 1.
+    The proof includes Meyer and Reisner's nondegenerate shadow-system theorem
+    for reciprocal polar volumes at volume-minimizing centers.
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  scope: >-
+    Theorem 1.1, Corollary 1.2, Proposition 3.1, Corollary 3.2 and Theorems 5.1 and 6.1
+    without additional assumptions. No assumed computer checks. The five proof
+    placeholders are confined to the comparison specification.
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The compared isotropic quantity is the 2n-th power of the ratio to the cube.
+    Zonotope.isotropic_maximizers also gives the bound in the paper's units.
+    The maps are ambient homeomorphisms restricted to the given bodies.
+    Uniform-law norms are evaluated on distributions of absolute values,
+    with the norm laws required for continuous functions on every compact origin-symmetric convex body with interior in every dimension.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Zonotope
+  statements:
+  - source: >-
+      Theorem 1.1 and Corollary 1.2, version 1. For n ≥ 1 and at most n + 2 spanning generators, the bound 12ⁿ det(cov) / V(K)² ≤ 1 for uniform covariance and body volume V(K), rigidity, strict local improvement away from parallelepipeds and simultaneous maps from the origin-centered zonotope K to the cube [−1/2,1/2]ⁿ with mean signed determinant equal to the input determinant divided by V(K) for all n-tuples in K. With identity covariance, quantitative coupling and squared Wasserstein bounds.
+    lean: Zonotope.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Proposition 3.1, version 1. A compact origin-symmetric base polytope and an attached (p+1)-space meet along a line in their spans and together span the ambient space. The finite list of attached generators and the line span the attached space. At most p + 2 directions outside the line give depth at most 2p. For p = 1, any m outside directions give depth at most m−1.
+    lean: Zonotope.proposition_3_1
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Corollary 3.2, version 1. In a full-dimensional sum over a finite rooted tree in dimension n ≥ 1, with a finite spanning list of generators in each positive-dimensional vertex space, each new space meets the span of earlier spaces in its parent line. In dimension d, allow at most d + 2 directions at the root and d + 1 outside the parent line elsewhere, counting child lines. Planes may exceed these counts. The depth D reduction of this tree sum gives at most 2^D maps. The counted case allows D at most 2(n−1). Products add depths and invertible linear maps preserve depth bounds.
+    lean: Zonotope.corollary_3_2
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 5.1, version 1. For origin-centered zonotopes of dimension n ≥ 1 from Theorem 1.1 or Corollary 3.2, including their products and invertible linear images, use N ≥ n independent uniform columns and a finite list of compact convex sets in N-space of affine dimension at least n. Divide signed minors, direct image volumes and reciprocal Santaló-polar volumes by source volume, setting the reciprocal to zero on lower-dimensional images. The origin-centered side-one cube maximizes the joint expectation for finite continuous convex tests, nondecreasing in the volume coordinates for fixed minors, with rigidity for finite strictly increasing convex tests of one volume. Meyer and Reisner's Theorem 1 is proved within the library.
+    lean: Zonotope.theorem_5_1
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 6.1, version 1. For origin-centered zonotopes of dimension n ≥ 1 from Theorem 1.1 or Corollary 3.2, including their products and invertible linear images, use norms determined by the distribution of the absolute value, with the norm laws on continuous functions under uniform probability on every compact origin-symmetric convex body with interior. Centroid support is the norm of the scalar product with a uniform point. The origin-centered side-one cube maximizes centroid volume divided by source volume and minimizes origin-polar centroid volume multiplied by source volume. Includes rigidity for strictly convex norms and all finite p ≥ 1, and the direct identity at infinity.
+    lean: Zonotope.theorem_6_1
+    module: RegistryChallenge
+    status: proved

@@ -1,0 +1,14 @@
+Copyright (C) Dave Goel 2026--now. All rights reserved for new work.
+
+Zonotope/External/PaperLib includes work by the Google DeepMind Formal Papers contributors,
+https://github.com/google-deepmind/formal-papers
+revision da9b15ab8c9721efc19d9b9763e6ece65ddc7db7
+Apache License 2.0, reproduced in licenses/PaperLib-Apache-2.0.txt.
+
+Zonotope/External/TauCeti includes work by the Tau Ceti contributors,
+https://github.com/TauCetiProject/TauCeti
+revision 8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache License 2.0, reproduced in licenses/Apache-2.0.txt.
+
+Both sets of files are shortened to selected declarations, with revised imports,
+module names and overviews. The original notices are retained in the files.

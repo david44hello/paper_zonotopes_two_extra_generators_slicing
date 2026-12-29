@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Zonotope.theorem_1_1",
+    "Zonotope.proposition_3_1",
+    "Zonotope.corollary_3_2",
+    "Zonotope.theorem_5_1",
+    "Zonotope.theorem_6_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
